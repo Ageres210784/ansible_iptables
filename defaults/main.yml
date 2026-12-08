@@ -23,3 +23,4 @@ iptables_defaults:
   # Allow ICMP
   icmp_allowed: yes
 
+iptables_script_after_rules: ''

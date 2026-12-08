@@ -34,6 +34,19 @@ iptables:
   icmp_allowed: yes
 ```
 
+Always restart docker if it exists
+Other way you definitely will suck when access to your machine is done via
+docker container (e.g. you have VPN in container and access machine itself
+via that container). In this case docker rules already overridden at this
+moment and all you can done is to restart docker service
+```
+iptables_script_after_rules: "systemctl restart docker || true"
+```
+Or restart the docker container with wireguard if exists
+```
+iptables_script_after_rules: "/usr/bin/docker restart wireguard || true"
+```
+
 #### Dependencies
 
 None
